@@ -1,4 +1,4 @@
-name: Deploy nicksalve.com via FTP
+name: Build and Deploy nicksalve.com via FTP
 
 on:
   push:
@@ -15,10 +15,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Stage homepage
-        run: |
-          mkdir -p dist
-          cp index.html dist/index.html
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static frontend
+        run: npm run build
 
       - name: Resolve target directory
         id: target
@@ -34,11 +42,12 @@ jobs:
             TARGET="./"
           fi
 
+          # Ensure trailing slash
           [[ "$TARGET" != */ ]] && TARGET="${TARGET}/"
 
           echo "server_dir=$TARGET" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy homepage via FTP
+      - name: Deploy dist via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
