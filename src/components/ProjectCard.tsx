@@ -9,7 +9,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const formattedIndex = String(index + 1).padStart(2, '0');
 
   return (
-    <a className="project-card" href={project.href}>
+    <a
+      className="project-card"
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <div className="card-top">
         <span className="card-index">{formattedIndex}</span>
         <span className="card-arrow" aria-hidden="true">

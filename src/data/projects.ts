@@ -11,7 +11,7 @@ export const FILTERS: FilterOption[] = [
 export const PROJECTS: Project[] = [
   {
     title: 'B Corp Marketplace',
-    href: './bcorp-marketplace/',
+    href: 'https://bcorpmarketplace.web.app',
     category: 'app',
     categoryLabel: 'App · Discovery',
     description: 'Find thoughtful products from certified B Corporations.',
@@ -19,7 +19,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Can I Shop Here?',
-    href: './canishophere/canishophere.html',
+    href: 'https://can-i-shop-here.web.app',
     category: 'app',
     categoryLabel: 'Tool · Values',
     description: "Explore how a company's values line up with yours.",
@@ -42,28 +42,12 @@ export const PROJECTS: Project[] = [
     searchKeywords: 'evlas productions films visual effects vfx',
   },
   {
-    title: 'Feels for America',
-    href: './feelsforamerica/',
-    category: 'experiment',
-    categoryLabel: 'Experiment · Expression',
-    description: 'A small, open-ended expression of how the country feels.',
-    searchKeywords: 'feels for america feelings',
-  },
-  {
     title: 'FITB.FUN',
-    href: './FITB/',
+    href: 'https://fitb.fun',
     category: 'app',
     categoryLabel: 'Game · Party',
     description: 'A fill-in-the-blank party game built for phones and the TV.',
     searchKeywords: 'fitb fun fill in the blank party card game',
-  },
-  {
-    title: 'Greg Tulonen Secrets',
-    href: './Greg/GregTulonenSecrets/',
-    category: 'film',
-    categoryLabel: 'Stories · Writing',
-    description: 'True-to-life anecdotes and unexpected admissions.',
-    searchKeywords: 'greg tulonen secrets anecdotes stories writing',
   },
   {
     title: 'LIFX Football Sync',
@@ -80,14 +64,6 @@ export const PROJECTS: Project[] = [
     categoryLabel: 'Story · Comedy',
     description: 'A comedy series about family, a theme park, and the deep end.',
     searchKeywords: 'poseidons gate comedy web series amusement park',
-  },
-  {
-    title: 'Progress',
-    href: './Progress/',
-    category: 'experiment',
-    categoryLabel: 'Experiment · Forms',
-    description: 'A tiny experiment in collecting and confirming information.',
-    searchKeywords: 'progress test form data',
   },
   {
     title: 'QR Forge 3D',
@@ -115,19 +91,11 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Storyclock',
-    href: './storyclock/',
+    href: 'https://storyclock.me',
     category: 'app',
     categoryLabel: 'Tool · Storytelling',
     description: "Map a story's beats around the face of a clock.",
     searchKeywords: 'storyclock story clock beat clocker writing',
-  },
-  {
-    title: 'Storyclock Studio',
-    href: './storyclock_2/storyclock/',
-    category: 'app',
-    categoryLabel: 'App · Storytelling',
-    description: 'A visual workspace for shaping and timing story beats.',
-    searchKeywords: 'storyclock studio visual story beat clocker',
   },
   {
     title: 'Strange Days Indeed',
@@ -146,14 +114,6 @@ export const PROJECTS: Project[] = [
     searchKeywords: 'try catch films movie film archive mission generator',
   },
   {
-    title: 'Mission Generator',
-    href: './try_catch/trycatch-app/',
-    category: 'app',
-    categoryLabel: 'App · Creative prompts',
-    description: 'Mix genres and styles into a fresh short-film prompt.',
-    searchKeywords: 'try catch films random film prompt mission generator',
-  },
-  {
     title: 'Weather',
     href: './weather/',
     category: 'app',
@@ -163,7 +123,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'WriteKeys',
-    href: './WriteKeys/writeKeys.html',
+    href: 'https://github.com/evlas1013/Control-Box',
     category: 'experiment',
     categoryLabel: 'Experiment · Input',
     description: 'A small experiment in writing with your keyboard.',
@@ -171,7 +131,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Flight Search',
-    href: './flightSearch.html',
+    href: 'https://nicksalve.com/rateSearch.html',
     category: 'experiment',
     categoryLabel: 'Experiment · Travel',
     description: 'A simple flight-search interface experiment.',
