@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'try-catch{films}',
-    href: './try_catch/',
+    href: 'https://trycatchfilms.com',
     category: 'film',
     categoryLabel: 'Film · Community',
     description: 'Get a filmmaking mission, then share what you create.',
