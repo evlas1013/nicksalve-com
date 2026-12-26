@@ -1,0 +1,6 @@
+/*
+!/.github/
+!/.github/workflows/
+!/.github/workflows/deploy-ftp.yml
+!/index.html
+!/.gitignore

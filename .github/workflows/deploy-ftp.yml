@@ -1,0 +1,49 @@
+name: Deploy nicksalve.com via FTP
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build & FTP Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage homepage
+        run: |
+          mkdir -p dist
+          cp index.html dist/index.html
+
+      - name: Resolve target directory
+        id: target
+        env:
+          RAW_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+          RAW_BASE_DIR: ${{ vars.FTP_BASE_DIR }}
+        run: |
+          if [ -n "$RAW_SERVER_DIR" ]; then
+            TARGET="$RAW_SERVER_DIR"
+          elif [ -n "$RAW_BASE_DIR" ]; then
+            TARGET="$RAW_BASE_DIR"
+          else
+            TARGET="./"
+          fi
+
+          [[ "$TARGET" != */ ]] && TARGET="${TARGET}/"
+
+          echo "server_dir=$TARGET" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy homepage via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ steps.target.outputs.server_dir }}
+          dangerous-clean-slate: false
