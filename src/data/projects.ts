@@ -66,14 +66,6 @@ export const PROJECTS: Project[] = [
     searchKeywords: 'lifx football sync nfl smart lights',
   },
   {
-    title: 'Monopoly Dash',
-    href: 'https://nicksalve.com/games/',
-    category: 'experiment',
-    categoryLabel: 'Experiment · Game',
-    description: 'A 2016 Android game experiment (APK download).',
-    searchKeywords: 'monopoly dash android game apk',
-  },
-  {
     title: 'Music',
     href: 'https://nicksalve.com/music/',
     category: 'site',
@@ -88,14 +80,6 @@ export const PROJECTS: Project[] = [
     categoryLabel: 'Website · Writing',
     description: 'A personal site and blog about living with Multiple Sclerosis.',
     searchKeywords: 'nick with ms multiple sclerosis blog comedy writing',
-  },
-  {
-    title: 'Norman Sears Racing',
-    href: 'https://nicksalve.com/normansearsracing.com/',
-    category: 'site',
-    categoryLabel: 'Website · Racing',
-    description: "Home page for 'Stormin' Norman Sears racing.",
-    searchKeywords: 'norman sears racing stormin',
   },
   {
     title: "Poseidon's Gate",
@@ -128,14 +112,6 @@ export const PROJECTS: Project[] = [
     categoryLabel: 'Tool · Filmmaking',
     description: 'A visual reference for shot sizes and camera framing.',
     searchKeywords: 'shot counter filmmaking shot framing camera',
-  },
-  {
-    title: 'Southern Maine Flash Mobs',
-    href: 'https://nicksalve.com/smflash/',
-    category: 'film',
-    categoryLabel: 'Film · Community',
-    description: 'A 2010 archive of Southern Maine flash mob events and videos.',
-    searchKeywords: 'southern maine flash mobs smflash events videos',
   },
   {
     title: 'Storyclock',
