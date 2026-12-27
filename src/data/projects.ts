@@ -149,9 +149,9 @@ export const PROJECTS: Project[] = [
     title: 'WriteKeys',
     href: 'https://github.com/evlas1013/Control-Box',
     category: 'experiment',
-    categoryLabel: 'Experiment · Input',
-    description: 'A small experiment in writing with your keyboard.',
-    searchKeywords: 'writekeys write keys typing keyboard',
+    categoryLabel: 'Hardware · Controller',
+    description: 'A custom Raspberry Pi-based game controller box and key-mapping tool.',
+    searchKeywords: 'writekeys control box raspberry pi circuitpython hardware game controller keyboard',
   },
   {
     title: 'Rental Car Search',
