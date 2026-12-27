@@ -130,11 +130,11 @@ export const PROJECTS: Project[] = [
     searchKeywords: 'writekeys write keys typing keyboard',
   },
   {
-    title: 'Flight Search',
+    title: 'Rental Car Search',
     href: 'https://nicksalve.com/rateSearch.html',
     category: 'experiment',
     categoryLabel: 'Experiment · Travel',
-    description: 'A simple flight-search interface experiment.',
-    searchKeywords: 'flight search travel flights',
+    description: 'Find multiple rates at once.',
+    searchKeywords: 'rental car search travel rates',
   },
 ];
