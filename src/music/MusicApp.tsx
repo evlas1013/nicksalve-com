@@ -110,7 +110,10 @@ export function MusicApp() {
           <span className="mark" aria-hidden="true">
             N
           </span>
-          <span>Nick Salve</span>
+          <span className="wordmark-text">
+            <span>Nick Salve</span>
+            <span className="wordmark-tagline">Software Engineer | Filmmaker | Sustainability</span>
+          </span>
         </a>
         <nav className="topnav" aria-label="Main navigation">
           <a href="../">← All projects</a>
