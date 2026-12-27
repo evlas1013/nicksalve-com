@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'QR Forge 3D',
-    href: './QR-Forge/',
+    href: 'https://nicksalve.com/qr-forge/',
     category: 'app',
     categoryLabel: 'App · Maker tools',
     description: 'Turn a QR code into a custom printable plate.',
