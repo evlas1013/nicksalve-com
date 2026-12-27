@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'LIFX Football Sync',
-    href: './LifeX%20Football%20Sync/client/',
+    href: 'https://nicksalve.com/lifx',
     category: 'app',
     categoryLabel: 'App · Sports',
     description: 'Bring live NFL game moments to your smart lights.',
