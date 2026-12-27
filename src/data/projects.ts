@@ -74,6 +74,14 @@ export const PROJECTS: Project[] = [
     searchKeywords: 'monopoly dash android game apk',
   },
   {
+    title: 'Music',
+    href: 'https://nicksalve.com/music/',
+    category: 'site',
+    categoryLabel: 'Audio · Archive',
+    description: 'Stream 85 originals, mashups, live sets, and studio tracks.',
+    searchKeywords: 'music songs mp3 wav audio archive mashups empire eila empowered bones',
+  },
+  {
     title: 'Nick With MS',
     href: 'https://nicksalve.com/nickwithms/',
     category: 'site',

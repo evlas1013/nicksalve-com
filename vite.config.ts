@@ -6,6 +6,10 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
+      input: {
+        main: 'index.html',
+        music: 'music/index.html',
+      },
       output: {
         manualChunks: {
           react: ['react', 'react-dom'],

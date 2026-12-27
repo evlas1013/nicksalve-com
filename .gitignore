@@ -4,6 +4,8 @@
 !/.github/workflows/deploy-ftp.yml
 !/.gitignore
 !/index.html
+!/music/
+!/music/index.html
 !/package.json
 !/package-lock.json
 !/tsconfig.json
