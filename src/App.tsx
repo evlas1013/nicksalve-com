@@ -60,6 +60,32 @@ export function App() {
               Apps, hardware builds, films, music, and other things I couldn&apos;t leave as just an
               idea. Some polished, some still in progress. All made with curiosity.
             </p>
+            <div className="hero-links" aria-label="Social links">
+              <a
+                className="social-pill"
+                href="https://www.youtube.com/@nicksalve"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube · @nicksalve
+              </a>
+              <a
+                className="social-pill"
+                href="https://www.youtube.com/@evlasproductions"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube · @evlasproductions
+              </a>
+              <a
+                className="social-pill"
+                href="https://bsky.app/profile/nicksalve.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Bluesky · @nicksalve.com
+              </a>
+            </div>
           </div>
           <div className="hero-aside" aria-hidden="true">
             <div className="slate-clapper" />
@@ -180,6 +206,21 @@ export function App() {
 
       <footer className="shell footer">
         <p>© {currentYear} Nick Salve</p>
+        <div className="footer-links" aria-label="Social links">
+          <a href="https://www.youtube.com/@nicksalve" target="_blank" rel="noopener noreferrer">
+            YouTube (@nicksalve)
+          </a>
+          <a
+            href="https://www.youtube.com/@evlasproductions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube (@evlasproductions)
+          </a>
+          <a href="https://bsky.app/profile/nicksalve.com" target="_blank" rel="noopener noreferrer">
+            Bluesky (@nicksalve.com)
+          </a>
+        </div>
         <p className="signoff">Made with curiosity, one idea at a time.</p>
       </footer>
     </>
