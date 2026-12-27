@@ -1,17 +1,28 @@
-export type ProjectCategory = 'app' | 'site' | 'experiment' | 'film';
+export type ProjectSectionId =
+  | 'sustainability'
+  | 'film'
+  | 'maker'
+  | 'games'
+  | 'creative'
+  | 'misc';
 
-export type FilterValue = 'all' | ProjectCategory;
+export type FilterValue = 'all' | ProjectSectionId;
+
+export type AccentColor = 'teal' | 'orange' | 'magenta';
+
+export interface ProjectSection {
+  id: ProjectSectionId;
+  label: string;
+  filterLabel: string;
+  subtitle: string;
+  accent: AccentColor;
+}
 
 export interface Project {
   title: string;
   href: string;
-  category: ProjectCategory;
+  section: ProjectSectionId;
   categoryLabel: string;
   description: string;
   searchKeywords: string;
-}
-
-export interface FilterOption {
-  value: FilterValue;
-  label: string;
 }

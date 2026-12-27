@@ -1,28 +1,35 @@
 import { useMemo, useState } from 'react';
 import { ProjectCard } from './components/ProjectCard';
-import { FILTERS, PROJECTS } from './data/projects';
+import { PROJECTS, SECTIONS } from './data/projects';
 import type { FilterValue } from './types';
 
 export function App() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const visibleProjects = useMemo(() => {
+  const groupedSections = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+    let runningIndex = 0;
 
-    return PROJECTS.map((project, index) => ({ project, index })).filter(({ project }) => {
-      const matchesCategory = activeFilter === 'all' || project.category === activeFilter;
-      if (!matchesCategory) return false;
-      if (!query) return true;
+    return SECTIONS.filter((section) => activeFilter === 'all' || section.id === activeFilter)
+      .map((section) => {
+        const items = PROJECTS.filter((project) => {
+          if (project.section !== section.id) return false;
+          if (!query) return true;
 
-      const haystack =
-        `${project.title} ${project.categoryLabel} ${project.description} ${project.searchKeywords}`.toLowerCase();
-      return haystack.includes(query);
-    });
+          const haystack =
+            `${project.title} ${project.categoryLabel} ${project.description} ${project.searchKeywords} ${section.label}`.toLowerCase();
+          return haystack.includes(query);
+        }).map((project) => ({ project, index: runningIndex++ }));
+
+        return { section, items };
+      })
+      .filter((group) => group.items.length > 0);
   }, [activeFilter, searchQuery]);
 
+  const totalVisible = groupedSections.reduce((sum, group) => sum + group.items.length, 0);
   const isFiltered = searchQuery.trim().length > 0 || activeFilter !== 'all';
-  const countLabel = `${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projects'}`;
+  const countLabel = `${totalVisible} ${totalVisible === 1 ? 'project' : 'projects'}`;
   const currentYear = new Date().getFullYear();
 
   return (
@@ -50,8 +57,8 @@ export function App() {
               <em>Here it is.</em>
             </h1>
             <p className="hero-copy">
-              Apps, experiments, films, and other things I couldn&apos;t leave as just an idea. Some
-              polished, some still in progress. All made with curiosity.
+              Apps, hardware builds, films, music, and other things I couldn&apos;t leave as just an
+              idea. Some polished, some still in progress. All made with curiosity.
             </p>
           </div>
           <div className="hero-aside" aria-hidden="true">
@@ -59,7 +66,7 @@ export function App() {
             <div className="slate-content">
               <div className="slate-meta">
                 <span>NS / PORTFOLIO</span>
-                <span>TAKE {PROJECTS.length}</span>
+                <span>{SECTIONS.length} GROUPS</span>
               </div>
               <span className="hero-number">
                 <span>{PROJECTS.length}</span>
@@ -80,21 +87,30 @@ export function App() {
               <h2 id="projects-title">Pick a side quest.</h2>
             </div>
             <p className="project-total">
-              <strong>{countLabel}</strong> {isFiltered ? 'matching your filters' : 'to explore'}
+              <strong>{countLabel}</strong>{' '}
+              {isFiltered ? 'matching your filters' : `across ${SECTIONS.length} themes`}
             </p>
           </div>
 
           <div className="toolbar">
             <div className="filters" role="group" aria-label="Filter projects">
-              {FILTERS.map((filter) => (
+              <button
+                className="filter"
+                type="button"
+                aria-pressed={activeFilter === 'all'}
+                onClick={() => setActiveFilter('all')}
+              >
+                Everything
+              </button>
+              {SECTIONS.map((section) => (
                 <button
-                  key={filter.value}
+                  key={section.id}
                   className="filter"
                   type="button"
-                  aria-pressed={activeFilter === filter.value}
-                  onClick={() => setActiveFilter(filter.value)}
+                  aria-pressed={activeFilter === section.id}
+                  onClick={() => setActiveFilter(section.id)}
                 >
-                  {filter.label}
+                  {section.filterLabel}
                 </button>
               ))}
             </div>
@@ -120,10 +136,38 @@ export function App() {
             </label>
           </div>
 
-          {visibleProjects.length > 0 ? (
-            <div className="project-grid">
-              {visibleProjects.map(({ project, index }) => (
-                <ProjectCard key={project.href} project={project} index={index} />
+          {groupedSections.length > 0 ? (
+            <div className="section-stack">
+              {groupedSections.map(({ section, items }) => (
+                <div
+                  key={section.id}
+                  className="section-group"
+                  data-accent={section.accent}
+                  aria-labelledby={`section-${section.id}`}
+                >
+                  <div className="section-group-header">
+                    <div>
+                      <h3 id={`section-${section.id}`} className="section-group-title">
+                        <span className="section-dot" aria-hidden="true" />
+                        {section.label}
+                      </h3>
+                      <p className="section-group-subtitle">{section.subtitle}</p>
+                    </div>
+                    <span className="section-group-count">
+                      {items.length} {items.length === 1 ? 'project' : 'projects'}
+                    </span>
+                  </div>
+                  <div className="project-grid">
+                    {items.map(({ project, index }) => (
+                      <ProjectCard
+                        key={project.href}
+                        project={project}
+                        index={index}
+                        accent={section.accent}
+                      />
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           ) : (
